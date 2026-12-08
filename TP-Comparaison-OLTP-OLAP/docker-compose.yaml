@@ -1,0 +1,35 @@
+services:
+
+  postgres:
+    image: postgres:latest
+    container_name: retail-postgres
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Utilisateur PostgreSQL manquant}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Mot de passe PostgreSQL manquant}
+      POSTGRES_DB: postgres
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    mem_limit: 2g
+    cpus: 2.0
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: retail-clickhouse
+
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:?Utilisateur ClickHouse manquant}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?Mot de passe ClickHouse manquant}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+
+    mem_limit: 2g
+    cpus: 2.0
+
+volumes:
+  postgres_data:
+  clickhouse_data:

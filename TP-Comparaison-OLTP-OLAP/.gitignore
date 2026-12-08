@@ -1,0 +1,16 @@
+# Identifiants confidentiels
+.env
+
+# Données volumineuses
+data/*.csv
+
+# Environnement virtuel Python
+.venv/
+venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
